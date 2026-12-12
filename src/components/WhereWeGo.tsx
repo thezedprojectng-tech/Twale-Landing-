@@ -9,43 +9,39 @@ gsap.registerPlugin(ScrollTrigger);
 
 type CityId = "lagos" | "ibadan" | "abuja";
 
-// Coordinates projected from real Nigerian lat/lon onto 600x500 viewBox
+// Geographically projected onto 640x520
 const CITIES: Record<
   CityId,
   {
     name: string;
     x: number;
     y: number;
-    labelX: number;
-    labelY: number;
+    tagWidth: number;
     summary: string;
     corridors: string;
   }
 > = {
   lagos: {
     name: "Lagos",
-    x: 80,
-    y: 346,
-    labelX: 98,
-    labelY: 346,
+    x: 92,
+    y: 368,
+    tagWidth: 92,
     summary: "Pickup and delivery across Lagos, plus interstate connections.",
     corridors: "Lagos ↔ Ibadan • Lagos ↔ Abuja",
   },
   ibadan: {
     name: "Ibadan",
-    x: 103,
-    y: 311,
-    labelX: 121,
-    labelY: 304,
+    x: 132,
+    y: 316,
+    tagWidth: 98,
     summary: "Local deliveries in Ibadan and direct interstate corridors.",
     corridors: "Ibadan ↔ Lagos • Ibadan ↔ Abuja",
   },
   abuja: {
     name: "Abuja",
-    x: 251,
-    y: 240,
-    labelX: 270,
-    labelY: 240,
+    x: 274,
+    y: 244,
+    tagWidth: 92,
     summary: "Deliveries across Abuja with interstate links to the southwest.",
     corridors: "Abuja ↔ Ibadan • Abuja ↔ Lagos",
   },
@@ -153,93 +149,110 @@ export function WhereWeGo() {
             </div>
           </div>
 
-          {/* Geographically Accurate Nigeria Map */}
+          {/* Illustrated Street & Corridor Nigeria Map */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[2rem] border-2 border-ink bg-brand p-3 shadow-[0_8px_0_#0D1F1F] sm:p-6">
+            <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-brand shadow-[0_8px_0_#0D1F1F]">
               <svg
-                viewBox="0 0 600 475"
+                viewBox="0 0 640 520"
                 role="img"
-                aria-label="Accurate map of Nigeria showing Lagos, Ibadan, and Abuja with Niger and Benue rivers and interstate corridors"
-                className="h-auto w-full"
+                aria-label="Illustrated Nigeria map showing Lagos, Ibadan, and Abuja with highway network and interstate corridors"
+                className="block h-auto w-full"
               >
-                {/* Subtle coordinate graticule */}
-                <g stroke="#FAFBF9" strokeOpacity="0.08" strokeWidth="1">
-                  <line x1="150" y1="0" x2="150" y2="475" />
-                  <line x1="300" y1="0" x2="300" y2="475" />
-                  <line x1="450" y1="0" x2="450" y2="475" />
-                  <line x1="0" y1="120" x2="600" y2="120" />
-                  <line x1="0" y1="240" x2="600" y2="240" />
-                  <line x1="0" y1="360" x2="600" y2="360" />
+                <defs>
+                  <clipPath id="nigeria-land-clip">
+                    <path d="M56 368 L58 342 L56 312 L62 280 L76 244 L88 212 L94 182 L94 148 L98 118 L108 86 L120 56 L142 46 L168 46 L198 54 L224 66 L256 72 L292 74 L328 70 L362 78 L398 72 L434 64 L468 62 L502 54 L532 50 L548 68 L562 92 L578 120 L584 146 L576 168 L556 188 L534 206 L522 228 L508 248 L488 266 L474 288 L458 312 L442 338 L420 350 L392 356 L368 370 L350 388 L334 408 L320 434 L310 454 L296 458 L278 462 L254 466 L232 470 L212 464 L196 450 L182 432 L166 412 L150 394 L132 380 L110 374 L86 370 L68 372 Z" />
+                  </clipPath>
+                </defs>
+
+                {/* Subtle ocean grid outside Nigeria */}
+                <g stroke="#FAFBF9" strokeOpacity="0.06" strokeWidth="1">
+                  <line x1="160" y1="0" x2="160" y2="520" />
+                  <line x1="320" y1="0" x2="320" y2="520" />
+                  <line x1="480" y1="0" x2="480" y2="520" />
+                  <line x1="0" y1="130" x2="640" y2="130" />
+                  <line x1="0" y1="260" x2="640" y2="260" />
+                  <line x1="0" y1="390" x2="640" y2="390" />
                 </g>
 
-                {/* Nigeria accurate coastline & international border */}
+                {/* Nigeria Landmass */}
                 <path
-                  d="M51 351 L55 310 L55 264 L72 222 L89 181 L89 131 L100 90 L110 48 L138 42 L168 44 L210 58 L251 69 L292 66 L334 73 L376 62 L418 60 L458 54 L497 48 L516 74 L530 98 L542 126 L542 152 L522 178 L492 202 L476 226 L459 252 L440 284 L418 318 L382 328 L347 343 L325 366 L309 389 L293 422 L272 426 L251 430 L224 436 L197 439 L180 420 L164 401 L148 380 L130 364 L112 356 L97 351 L74 352 Z"
+                  d="M56 368 L58 342 L56 312 L62 280 L76 244 L88 212 L94 182 L94 148 L98 118 L108 86 L120 56 L142 46 L168 46 L198 54 L224 66 L256 72 L292 74 L328 70 L362 78 L398 72 L434 64 L468 62 L502 54 L532 50 L548 68 L562 92 L578 120 L584 146 L576 168 L556 188 L534 206 L522 228 L508 248 L488 266 L474 288 L458 312 L442 338 L420 350 L392 356 L368 370 L350 388 L334 408 L320 434 L310 454 L296 458 L278 462 L254 466 L232 470 L212 464 L196 450 L182 432 L166 412 L150 394 L132 380 L110 374 L86 370 L68 372 Z"
                   fill="#FAFBF9"
+                />
+
+                {/* Clipped Illustrated Road & Block Network inside Nigeria */}
+                <g clipPath="url(#nigeria-land-clip)">
+                  {/* Subtle urban/region blocks */}
+                  <rect x="85" y="130" width="76" height="58" rx="8" fill="#0D1F1F" fillOpacity="0.06" />
+                  <rect x="295" y="105" width="95" height="62" rx="8" fill="#0D1F1F" fillOpacity="0.06" />
+                  <rect x="345" y="210" width="84" height="54" rx="8" fill="#0D1F1F" fillOpacity="0.06" />
+                  <rect x="195" y="340" width="72" height="48" rx="8" fill="#0D1F1F" fillOpacity="0.06" />
+
+                  {/* Secondary gray arterial roads */}
+                  <g fill="none" stroke="#0D1F1F" strokeOpacity="0.14" strokeWidth="5" strokeLinecap="round">
+                    <path d="M160 46 L185 170 L175 310 L195 455" />
+                    <path d="M315 65 L302 205 L298 355 L286 465" />
+                    <path d="M440 60 L418 195 L388 358" />
+                    <path d="M75 185 L270 162 L495 178" />
+                    <path d="M62 290 L265 278 L480 284" />
+                  </g>
+
+                  {/* Primary Warm Gold road grid (Chowdeck map feel) */}
+                  <g fill="none" stroke="#FAC775" strokeOpacity="0.55" strokeWidth="7" strokeLinecap="round">
+                    <path d="M118 52 L175 190 L274 244 L445 140 L565 135" />
+                    <path d="M65 250 L205 245 L274 244 L360 325 L312 452" />
+                    <path d="M92 368 L225 362 L392 356" />
+                  </g>
+
+                  {/* River Niger & Benue */}
+                  <g fill="none" stroke="#003333" strokeOpacity="0.18" strokeWidth="5" strokeLinecap="round">
+                    <path d="M110 144 C132 168, 152 192, 162 216 C172 240, 198 262, 222 284 C236 296, 240 310, 238 326 C236 364, 228 408, 214 460" />
+                    <path d="M510 246 C460 258, 408 272, 356 286 C310 298, 268 310, 238 322" />
+                  </g>
+                </g>
+
+                {/* Crisp Nigeria Outer Border */}
+                <path
+                  d="M56 368 L58 342 L56 312 L62 280 L76 244 L88 212 L94 182 L94 148 L98 118 L108 86 L120 56 L142 46 L168 46 L198 54 L224 66 L256 72 L292 74 L328 70 L362 78 L398 72 L434 64 L468 62 L502 54 L532 50 L548 68 L562 92 L578 120 L584 146 L576 168 L556 188 L534 206 L522 228 L508 248 L488 266 L474 288 L458 312 L442 338 L420 350 L392 356 L368 370 L350 388 L334 408 L320 434 L310 454 L296 458 L278 462 L254 466 L232 470 L212 464 L196 450 L182 432 L166 412 L150 394 L132 380 L110 374 L86 370 L68 372 Z"
+                  fill="none"
                   stroke="#0D1F1F"
                   strokeWidth="4"
                   strokeLinejoin="round"
                 />
 
-                {/* Niger River & Benue River (Lokoja confluence) */}
-                <g
-                  fill="none"
-                  stroke="#003333"
-                  strokeOpacity="0.22"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  {/* River Niger: NW -> Kainji -> Lokoja -> Niger Delta */}
-                  <path d="M104 134 C135 162, 160 198, 184 228 C202 252, 212 272, 220 293 C224 332, 214 378, 198 434" />
-                  {/* River Benue: East -> Makurdi -> Lokoja */}
-                  <path d="M468 228 C416 244, 368 262, 314 274 C272 284, 244 288, 220 293" />
-                </g>
-
-                {/* Atlantic Ocean / Gulf of Guinea label */}
-                <text
-                  x="36"
-                  y="452"
-                  fill="#FAFBF9"
-                  fillOpacity="0.45"
-                  fontSize="12"
-                  fontWeight="600"
-                  letterSpacing="0.14em"
-                  fontFamily="var(--font-figtree), sans-serif"
-                >
-                  GULF OF GUINEA
-                </text>
-
-                {/* Interstate Corridors (drawn via GSAP) */}
+                {/* Animated Twale Interstate Corridors */}
                 <path
                   ref={routeLagosIbadanRef}
-                  d="M80 346 Q88 326 103 311"
+                  d="M92 368 Q 106 338, 132 316"
                   fill="none"
                   stroke="#003333"
-                  strokeWidth="4.5"
+                  strokeWidth="5"
                   strokeLinecap="round"
                 />
                 <path
                   ref={routeIbadanAbujaRef}
-                  d="M103 311 Q165 268 251 240"
+                  d="M132 316 Q 194 274, 274 244"
                   fill="none"
                   stroke="#003333"
-                  strokeWidth="4.5"
+                  strokeWidth="5"
                   strokeLinecap="round"
                 />
                 <path
                   ref={routeLagosAbujaRef}
-                  d="M80 346 Q175 316 251 240"
+                  d="M92 368 Q 196 326, 274 244"
                   fill="none"
-                  stroke="#FAC775"
+                  stroke="#0D1F1F"
                   strokeWidth="4"
+                  strokeDasharray="8 6"
                   strokeLinecap="round"
                 />
 
-                {/* Clickable City Pins */}
+                {/* Chowdeck-style Bold Tag + Pin Markers */}
                 {(Object.keys(CITIES) as CityId[]).map((cityId) => {
                   const city = CITIES[cityId];
                   const isSelected = selectedCity === cityId;
+                  const tagX = city.x - city.tagWidth / 2;
+                  const tagY = city.y - 62;
                   return (
                     <g
                       key={cityId}
@@ -255,44 +268,55 @@ export function WhereWeGo() {
                       }}
                       className="cursor-pointer focus:outline-none"
                     >
+                      {/* Active halo */}
                       {isSelected && (
                         <circle
                           cx={city.x}
                           cy={city.y}
-                          r="24"
+                          r="20"
                           fill="#FAC775"
-                          fillOpacity="0.35"
+                          fillOpacity="0.45"
                         />
                       )}
-                      <circle
-                        cx={city.x}
-                        cy={city.y}
-                        r={isSelected ? 14 : 10}
+
+                      {/* Teardrop pin */}
+                      <path
+                        d={`M ${city.x} ${city.y} C ${city.x - 10} ${city.y - 10}, ${city.x - 11} ${city.y - 24}, ${city.x} ${city.y - 24} C ${city.x + 11} ${city.y - 24}, ${city.x + 10} ${city.y - 10}, ${city.x} ${city.y} Z`}
                         fill={isSelected ? "#FAC775" : "#003333"}
-                        stroke="#0D1F1F"
-                        strokeWidth="3"
-                      />
-                      <circle
-                        cx={city.x}
-                        cy={city.y}
-                        r="4.5"
-                        fill={isSelected ? "#003333" : "#FAFBF9"}
-                      />
-                      <rect
-                        x={city.labelX}
-                        y={city.labelY - 14}
-                        width={city.name.length * 10 + 22}
-                        height="28"
-                        rx="14"
-                        fill={isSelected ? "#003333" : "#FAFBF9"}
                         stroke="#0D1F1F"
                         strokeWidth="2.5"
                       />
+                      <circle
+                        cx={city.x}
+                        cy={city.y - 15}
+                        r="3.5"
+                        fill={isSelected ? "#003333" : "#FAFBF9"}
+                      />
+
+                      {/* Bold rounded-rect tag box with dot */}
+                      <rect
+                        x={tagX}
+                        y={tagY}
+                        width={city.tagWidth}
+                        height="30"
+                        rx="8"
+                        fill={isSelected ? "#FAC775" : "#003333"}
+                        stroke="#0D1F1F"
+                        strokeWidth="2.5"
+                      />
+                      <circle
+                        cx={tagX + 14}
+                        cy={tagY + 15}
+                        r="3.5"
+                        fill="none"
+                        stroke={isSelected ? "#0D1F1F" : "#FAC775"}
+                        strokeWidth="2"
+                      />
                       <text
-                        x={city.labelX + 11}
-                        y={city.labelY + 5}
-                        fill={isSelected ? "#FAFBF9" : "#0D1F1F"}
-                        fontSize="13"
+                        x={tagX + 26}
+                        y={tagY + 20}
+                        fill={isSelected ? "#0D1F1F" : "#FAFBF9"}
+                        fontSize="14"
                         fontWeight="800"
                         fontFamily="var(--font-figtree), sans-serif"
                       >
@@ -302,6 +326,14 @@ export function WhereWeGo() {
                   );
                 })}
               </svg>
+
+              {/* Floating bottom helper pill (like Chowdeck map) */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center px-4">
+                <div className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-4 py-2 text-xs font-semibold text-ink shadow-[0_3px_0_#0D1F1F] sm:text-sm">
+                  <MapPin size={15} className="shrink-0 text-brand" />
+                  <span>Click Lagos, Ibadan, or Abuja to view corridors</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
