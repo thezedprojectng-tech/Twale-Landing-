@@ -55,25 +55,25 @@ export function MoneyLockDemo() {
   return (
     <section
       aria-labelledby="money-lock-heading"
-      className="bg-accent px-4 py-16 text-ink sm:px-6 sm:py-24 lg:px-8"
+      className="bg-accent px-4 py-12 text-ink sm:px-6 sm:py-24 lg:px-8"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <span className="inline-block rounded-full border-2 border-ink bg-paper px-4 py-1.5 font-sans text-sm font-semibold text-ink">
+          <span className="inline-block rounded-full border-2 border-ink bg-paper px-3 py-1 font-sans text-xs font-semibold text-ink sm:px-4 sm:py-1.5 sm:text-sm">
             Interactive demo
           </span>
           <h2
             id="money-lock-heading"
-            className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl"
+            className="mt-3 font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-ink sm:mt-4 sm:text-5xl"
           >
             Money stays locked until it lands.
           </h2>
-          <p className="mt-4 font-sans text-lg leading-relaxed text-ink/90">
+          <p className="mt-3 font-sans text-base leading-relaxed text-ink/90 sm:mt-4 sm:text-lg">
             Money is held until the package arrives. The driver is paid once
             delivery is confirmed with the collection code. A failed delivery is
             not paid for.
           </p>
-          <p className="mt-3 font-sans text-base font-semibold text-ink">
+          <p className="mt-2 font-sans text-sm font-semibold text-ink sm:mt-3 sm:text-base">
             Try the demo below with code{" "}
             <kbd className="rounded-lg border-2 border-ink bg-paper px-2.5 py-0.5 font-display font-extrabold">
               2468
@@ -92,9 +92,9 @@ export function MoneyLockDemo() {
                 : { x: 0 }
             }
             transition={{ duration: 0.38 }}
-            className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-paper p-6 shadow-[0_8px_0_#0D1F1F] sm:p-8"
+            className="relative overflow-hidden rounded-[1.5rem] border-2 border-ink bg-paper p-4 shadow-[0_6px_0_#0D1F1F] sm:rounded-[2rem] sm:p-8 sm:shadow-[0_8px_0_#0D1F1F]"
           >
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3">
                 <motion.div
                   animate={
@@ -103,25 +103,25 @@ export function MoneyLockDemo() {
                       : undefined
                   }
                   transition={{ type: "spring", stiffness: 360, damping: 18 }}
-                  className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-ink ${
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink sm:h-14 sm:w-14 sm:rounded-2xl ${
                     status === "unlocked"
                       ? "bg-brand text-accent"
                       : "bg-accent text-ink"
                   }`}
                 >
                   {status === "unlocked" ? (
-                    <LockOpen size={28} strokeWidth={2.5} />
+                    <LockOpen size={22} strokeWidth={2.5} className="sm:h-7 sm:w-7" />
                   ) : (
-                    <Lock size={28} strokeWidth={2.5} />
+                    <Lock size={22} strokeWidth={2.5} className="sm:h-7 sm:w-7" />
                   )}
                 </motion.div>
                 <div>
-                  <p className="font-display text-xl font-extrabold text-ink">
+                  <p className="font-display text-lg font-extrabold text-ink sm:text-xl">
                     {status === "unlocked"
                       ? "Payment released"
                       : "Money held safely"}
                   </p>
-                  <p className="font-sans text-sm font-semibold text-ink/75">
+                  <p className="font-sans text-xs font-semibold text-ink/75 sm:text-sm">
                     {status === "unlocked"
                       ? "Collection code confirmed"
                       : "Waiting for collection code"}
@@ -188,21 +188,21 @@ export function MoneyLockDemo() {
                     stiffness: 420,
                     damping: 18,
                   }}
-                  className="mt-6 inline-block rounded-2xl border-4 border-brand bg-accent px-6 py-2 font-display text-2xl font-extrabold tracking-tight text-brand shadow-[0_4px_0_#0D1F1F]"
+                  className="mt-4 inline-block rounded-2xl border-4 border-brand bg-accent px-4 py-1.5 font-display text-xl font-extrabold tracking-tight text-brand shadow-[0_4px_0_#0D1F1F] sm:mt-6 sm:px-6 sm:py-2 sm:text-2xl"
                 >
                   Delivered
                 </motion.div>
               )}
             </AnimatePresence>
 
-            <form onSubmit={handleSubmit} className="mt-6">
+            <form onSubmit={handleSubmit} className="mt-4 sm:mt-6">
               <label
                 htmlFor="demo-collection-code"
-                className="block font-sans text-sm font-semibold text-ink"
+                className="block font-sans text-xs font-semibold text-ink sm:text-sm"
               >
                 Enter collection code (demo: 2468)
               </label>
-              <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:gap-3">
                 <input
                   id="demo-collection-code"
                   type="text"
@@ -213,13 +213,13 @@ export function MoneyLockDemo() {
                   onChange={handleChange}
                   placeholder="2468"
                   aria-describedby="demo-code-status"
-                  className="w-full rounded-full border-2 border-ink bg-paper px-5 py-3 font-display text-xl font-extrabold tracking-[0.25em] text-ink placeholder:text-ink/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="w-full rounded-full border-2 border-ink bg-paper px-4 py-2.5 font-display text-lg font-extrabold tracking-[0.25em] text-ink placeholder:text-ink/35 sm:px-5 sm:py-3 sm:text-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 />
                 <motion.button
                   type="submit"
                   whileTap={prefersReducedMotion ? undefined : { y: 3 }}
                   transition={{ type: "spring", stiffness: 500, damping: 25 }}
-                  className="shrink-0 rounded-full border-2 border-ink bg-brand px-6 py-3 font-display text-base font-extrabold text-paper shadow-[0_4px_0_#0D1F1F] active:shadow-[0_1px_0_#0D1F1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="shrink-0 rounded-full border-2 border-ink bg-brand px-5 py-2.5 font-display text-sm font-extrabold text-paper shadow-[0_4px_0_#0D1F1F] active:shadow-[0_1px_0_#0D1F1F] sm:px-6 sm:py-3 sm:text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Confirm
                 </motion.button>
