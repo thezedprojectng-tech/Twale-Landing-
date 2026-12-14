@@ -23,8 +23,14 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
           <div className="flex flex-col gap-3 font-sans text-base">
             <p className="font-display text-sm font-extrabold text-accent">
-              Legal
+              Explore &amp; Legal
             </p>
+            <Link
+              href="/demo"
+              className="font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Try app demo
+            </Link>
             <a
               href="https://app.twale.ng/privacy"
               target="_blank"
